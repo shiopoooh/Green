@@ -26,6 +26,40 @@
     const panel = document.getElementById("scan");
     const message = document.getElementById("message");
     let game, frame, closeTimer;
+    let targets;
+
+    async function loadTargets() {
+      const url = "StreamingAssets/GreenTargets.mind";
+      if (typeof DecompressionStream === "function") {
+        try {
+          const compressed = await fetch(url + ".gz");
+          if (compressed.ok) {
+            // 配信サーバーが Content-Encoding を指定した場合はブラウザーが展開済み。
+            if (compressed.headers.get("Content-Encoding") === "gzip")
+              return await compressed.arrayBuffer();
+            const stream = compressed.body.pipeThrough(new DecompressionStream("gzip"));
+            return await new Response(stream).arrayBuffer();
+          }
+        } catch (error) {
+          console.warn("圧縮マーカーを展開できないため通常版を使用します。", error);
+        }
+      }
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.arrayBuffer();
+    }
+
+    // 読み込み中も同じ Promise を使い、スキャンを開き直しても再取得しない。
+    function prepareTargets() {
+      if (!targets) {
+        targets = loadTargets().catch(error => {
+          console.warn("マーカーの取得に失敗しました。", error);
+          targets = null;
+          return null;
+        });
+      }
+      return targets;
+    }
 
     function show(text) {
       message.hidden = false;
@@ -50,6 +84,7 @@
       if (frame || !game) return;
       panel.hidden = false;
       show("カメラを準備しています…");
+      const pendingTargets = prepareTargets();
       // スキャンごとに MindAR の WebGL とワーカーを Unity から分離する。
       const current = frame = document.createElement("iframe");
       current.allow = "camera";
@@ -66,9 +101,9 @@
             if (current !== frame) return;
             show("図鑑を更新しています…");
             game.SendMessage(receiver, "OnMarkerDetected", names[index]);
-          });
+          }, pendingTargets);
       };
-      current.src = "scanner.html?v=3";
+      current.src = "scanner.html?v=4";
       panel.prepend(current);
     };
 
@@ -88,7 +123,12 @@
       productName: "wabar",
       productVersion: "1.0"
     }, progress => show("読み込み中 " + Math.round(progress * 100) + "%"))
-      .then(instance => { game = instance; message.hidden = true; })
+      .then(instance => {
+        game = instance;
+        message.hidden = true;
+        // Unity の起動を優先。節約モードではカメラボタンを押すまで通信しない。
+        if (!navigator.connection?.saveData) prepareTargets();
+      })
       .catch(error => show("起動できませんでした。 " + error));
   </script>
 </body>

@@ -3,7 +3,6 @@
 
     const video = document.querySelector("video");
     const progress = document.getElementById("scan-progress");
-    const abort = new AbortController();
     let controller;
     let progressTimer;
     let stopped = false;
@@ -20,7 +19,6 @@
         stopped = true;
         clearInterval(progressTimer);
         progress.hidden = true;
-        abort.abort();
         video.removeEventListener("resize", syncVideoSize);
         video.srcObject?.getTracks().forEach(track => track.stop());
         video.srcObject = null;
@@ -28,7 +26,7 @@
     };
     window.addEventListener("pagehide", window.stopScan);
 
-    window.startScan = async (count, status, found) => {
+    window.startScan = async (count, status, found, pendingTargets) => {
         if (!navigator.mediaDevices?.getUserMedia) {
             status("カメラを利用するには HTTPS または localhost で開いてください。");
             return;
@@ -51,12 +49,12 @@
 
             failure = "マーカーを読み込めません。通信状況とビルド内容を確認してください。";
             status("マーカーを読み込んでいます…");
-            const response = await fetch("StreamingAssets/GreenTargets.mind", { signal: abort.signal });
-            if (!response.ok) throw new Error("HTTP " + response.status);
-            const buffer = await response.arrayBuffer();
+            const buffer = await pendingTargets;
             if (stopped) return;
+            if (!buffer) throw new Error("マーカーデータを取得できません。");
 
             failure = "MindAR を開始できません。端末の WebGL 設定とマーカーを確認してください。";
+            status("照合を準備しています…");
             let frames = 0;
             let lastFrame;
             controller = new window.MINDAR.IMAGE.Controller({
@@ -77,8 +75,7 @@
             });
             const { dimensions } = controller.addImageTargetsFromBuffer(buffer);
             if (!count || dimensions.length !== count) throw new Error("マーカー件数が一致しません。");
-            await controller.dummyRun(video);
-            if (stopped) return;
+            // dummyRun は全マーカーを仮追跡する。スタンプは候補が見つかった時点で追跡を始める。
             const start = performance.now();
             lastFrame = start;
             status("看板全体を枠の中央に映してください");

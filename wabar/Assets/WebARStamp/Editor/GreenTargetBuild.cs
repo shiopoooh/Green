@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Build;
@@ -91,6 +92,12 @@ public sealed class GreenTargetBuild : BuildPlayerProcessor
         const string output = "Library/GreenTargets.mind";
         Merge(data, output);
         context.AddAdditionalPathToStreamingAssets(output, "GreenTargets.mind");
+        // ブラウザー側で展開できる場合は圧縮版だけを取得する。
+        using (var input = File.OpenRead(output))
+        using (var file = File.Create(output + ".gz"))
+        using (var gzip = new GZipStream(file, System.IO.Compression.CompressionLevel.Optimal))
+            input.CopyTo(gzip);
+        context.AddAdditionalPathToStreamingAssets(output + ".gz", "GreenTargets.mind.gz");
         foreach (string script in new[] { "aframe.min.js", "mindar-image-aframe.prod.js" })
             context.AddAdditionalPathToStreamingAssets(Libraries + script, script);
     }
