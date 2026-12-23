@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
 
-public class back_scenebutton : MonoBehaviour
+public class back_scene_button : MonoBehaviour
 {
     // Start is called before the first frame update
     private void Start()

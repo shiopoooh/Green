@@ -242,11 +242,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
-  m_ScreenMatchMode: 0
+  m_ReferenceResolution: {x: 1080, y: 2460}
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -903,7 +903,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 16cefd24dbe304215b044c656d0caf6b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::back_scenebutton
+  m_EditorClassIdentifier: Assembly-CSharp::back_scene_button
 --- !u!1 &1030711789
 GameObject:
   m_ObjectHideFlags: 0
@@ -1139,7 +1139,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 16cefd24dbe304215b044c656d0caf6b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::back_scenebutton
+  m_EditorClassIdentifier: Assembly-CSharp::back_scene_button
 --- !u!1 &1137907421 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 939762312653040047, guid: e0c1f8065b1484b799b9090482c85825, type: 3}
@@ -1174,7 +1174,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 16cefd24dbe304215b044c656d0caf6b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::back_scenebutton
+  m_EditorClassIdentifier: Assembly-CSharp::back_scene_button
 --- !u!1 &1151238955
 GameObject:
   m_ObjectHideFlags: 0
@@ -1298,11 +1298,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
-  m_ScreenMatchMode: 0
+  m_ReferenceResolution: {x: 1080, y: 2460}
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -1476,218 +1476,6 @@ PrefabInstance:
     - target: {fileID: 4740055670397253004, guid: 91b6195f49f9a420f84981a506530178, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_name.Array.data[1]'
-      value: "\u3055\u3093\u3088\u3046\u3061\u3085\u3046"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_name.Array.data[2]'
-      value: "\u3051\u3044\u304B\u307C\u304F"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_name.Array.data[3]'
-      value: "\u304D\u3087\u3046\u308A\u3085\u3046\u306E\u3042\u3057\u3042\u3068"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_name.Array.data[4]'
-      value: "\u30D9\u30EC\u30E0\u30CA\u30A4\u30C8"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_name.Array.data[5]'
-      value: "\u30AA\u30A6\u30E0\u30AC\u30A4"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_name.Array.data[6]'
-      value: "\u30A6\u30DF\u30E6\u30EA"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_name.Array.data[7]'
-      value: "\u30C8\u30F3\u30DC\u306E\u304B\u305B\u304D"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_name.Array.data[8]'
-      value: "\u30B5\u30E1\u306E\u304D\u3070"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_name.Array.data[9]'
-      value: "\u304D\u3087\u3046\u308A\u3085\u3046\u306E\u305F\u307E\u3054"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_name.Array.data[2]'
-      value: "\u30D9\u30CD\u30C3\u30C8\u30EF\u30E9\u30D3\u30FC"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_name.Array.data[3]'
-      value: "\u30B7\u30A7\u30C8\u30E9\u30F3\u30C9\u30DD\u30CB\u30FC"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_name.Array.data[5]'
-      value: "\u30A2\u30E9\u30D6\u3057\u3085"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_name.Array.data[6]'
-      value: "\u30B0\u30EA\u30FC\u30F3\u30A4\u30B0\u30A2\u30CA"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_name.Array.data[7]'
-      value: "\u30A2\u30AB\u30A2\u30B7\u30AC\u30E1"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_name.Array.data[8]'
-      value: "\u30AA\u30CB\u30AA\u30AA\u30CF\u30B7"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_name.Array.data[9]'
-      value: "\u30AB\u30D4\u30D0\u30E9"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_name.Array.data[0]'
-      value: "\u30D4\u30FC\u30B9"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_name.Array.data[1]'
-      value: "\u30A2\u30A4\u30B9\u30D0\u30FC\u30B0"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_name.Array.data[2]'
-      value: "\u30AF\u30A4\u30FC\u30F3\u30FB\u30A8\u30EA\u30B6\u30D9\u30B9"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_name.Array.data[3]'
-      value: "\u30D4\u30A8\u30FC\u30EB\u30FB\u30C9\u30A5\u30FB\u30ED\u30F3\u30B5\u30FC\u30EB"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_name.Array.data[4]'
-      value: "\u30D6\u30EB\u30FC\u30E0\u30FC\u30F3"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_name.Array.data[8]'
-      value: "\u30D7\u30EB\u30E1\u30EA\u30A2"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_name.Array.data[9]'
-      value: "\u30D8\u30EA\u30B3\u30CB\u30A2"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_explanation.Array.data[0]'
-      value: "\u3080\u304B\u3057\u306E\u3046\u307F\u306B\u3059\u3093\u3067\u3044\u305F\u3044\u304D\u3082\u306E\u3067\u3059\u3002\u3046\u305A\u307E\u304D\u306E\u3088\u3046\u306A\u304B\u305F\u3044\u304B\u3089\u3092\u3082\u3063\u3066\u3044\u307E\u3057\u305F\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_explanation.Array.data[1]'
-      value: "\u3080\u304B\u3057\u306E\u3046\u307F\u306B\u3059\u3093\u3067\u3044\u305F\u3001\u3061\u3044\u3055\u306A\u304B\u305F\u3044\u304B\u3089\u3092\u3082\u3064\u3044\u304D\u3082\u306E\u3067\u3059\u3002\u304B\u3089\u3060\u304C3\u3064\u306E\u3076\u3076\u3093\u306B\u308F\u304B\u308C\u3066\u3044\u308B\u306E\u304C\u3068\u304F\u3061\u3087\u3046\u3067\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_explanation.Array.data[2]'
-      value: "\u3080\u304B\u3057\u306E\u304D\u304C\u3001\u306A\u304C\u3044\u3058\u304B\u3093\u3092\u304B\u3051\u3066\u3044\u3057\u306B\u306A\u3063\u305F\u3082\u306E\u3067\u3059\u3002\u3044\u3057\u306E\u306A\u304B\u306B\u3001\u304D\u306E\u3082\u3088\u3046\u3084\u306D\u3093\u308A\u3093\u304C\u306E\u3053\u3063\u3066\u3044\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_explanation.Array.data[3]'
-      value: "\u3080\u304B\u3057\u306E\u304D\u3087\u3046\u308A\u3085\u3046\u304C\u3042\u308B\u3044\u305F\u3068\u304D\u306E\u3042\u3057\u3042\u3068\u3067\u3059\u3002\u3042\u3057\u3042\u3068\u306E\u304B\u305F\u3061\u304B\u3089\u3001\u3042\u308B\u304D\u304B\u305F\u3084\u304B\u3089\u3060\u306E\u304A\u304A\u304D\u3055\u3092\u3057\u308B\u3053\u3068\u304C\u3067\u304D\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_explanation.Array.data[4]'
-      value: "\u3080\u304B\u3057\u306E\u3046\u307F\u306B\u3059\u3093\u3067\u3044\u305F\u3001\u30A4\u30AB\u306B\u306B\u305F\u751F\u304D\u3082\u306E\u3067\u3059\u3002\u304B\u3089\u3060\u306E\u306A\u304B\u306B\u3042\u3063\u305F\u3001\u306A\u304C\u3044\u307B\u306D\u306E\u3088\u3046\u306A\u3076\u3076\u3093\u304C\u304B\u305B\u304D\u306B\u306A\u308A\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_explanation.Array.data[5]'
-      value: "\u306A\u304C\u3044\u308C\u304D\u3057\u3092\u3082\u3064\u3001\u3046\u307F\u306E\u3044\u304D\u3082\u306E\u3067\u3059\u3002\u3046\u305A\u307E\u304D\u306E\u3088\u3046\u306A\u304B\u3089\u3092\u3082\u3061\u3001\u3044\u307E\u3082\u751F\u304D\u3066\u3044\u308B\u306A\u304B\u307E\u304C\u3044\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_explanation.Array.data[6]'
-      value: "\u3046\u307F\u306E\u305D\u3053\u3067\u304F\u3089\u3057\u3066\u3044\u305F\u3001\u30D2\u30C8\u30C7\u3084\u30A6\u30CB\u306E\u306A\u304B\u307E\u3067\u3059\u3002\u306F\u306A\u306E\u3088\u3046\u306A\u304B\u305F\u3061\u3092\u3057\u3066\u304A\u308A\u3001\u304B\u3089\u3060\u306E\u3076\u3076\u3093\u304C\u304B\u305B\u304D\u306B\u306A\u308A\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_explanation.Array.data[7]'
-      value: "\u3080\u304B\u3057\u306E\u305D\u3089\u3092\u3068\u3093\u3067\u3044\u305F\u30C8\u30F3\u30DC\u306E\u306A\u304B\u307E\u3067\u3059\u3002\u306F\u306D\u3084\u304B\u3089\u3060\u306E\u304B\u305F\u3061\u304C\u3001\u3044\u3057\u306E\u306A\u304B\u306B\u306E\u3053\u3063\u3066\u3044\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_explanation.Array.data[8]'
-      value: "\u3080\u304B\u3057\u306E\u30B5\u30E1\u304C\u3082\u3063\u3066\u3044\u305F\u304D\u3070\u306E\u304B\u305B\u304D\u3067\u3059\u3002\u30B5\u30E1\u306F\u306A\u3093\u3069\u3082\u306F\u304C\u306F\u3048\u304B\u308F\u308B\u305F\u3081\u3001\u305F\u304F\u3055\u3093\u306E\u304D\u3070\u304C\u306E\u3053\u3063\u3066\u3044\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_0_explanation.Array.data[9]'
-      value: "\u3080\u304B\u3057\u306E\u304D\u3087\u3046\u308A\u3085\u3046\u304C\u3046\u3093\u3060\u3001\u305F\u307E\u3054\u306E\u304B\u305B\u304D\u3067\u3059\u3002\u306A\u304B\u306B\u306F\u3001\u305F\u307E\u3054\u304C\u3044\u304F\u3064\u3082\u3042\u3064\u307E\u3063\u3066\u306E\u3053\u3063\u305F\u3082\u306E\u3082\u3042\u308A\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_explanation.Array.data[0]'
-      value: "\u30AA\u30FC\u30B9\u30C8\u30E9\u30EA\u30A2\u306B\u3059\u3080\u3001\u305B\u304B\u3044\u3067\u3044\u3061\u3070\u3093\u304A\u304A\u304D\u306A\u30AB\u30F3\u30AC\u30EB\u30FC\u3067\u3059\u3002\u3042\u304B\u3061\u3083\u3044\u308D\u306E\u304B\u3089\u3060\u3068\u3001\u306A\u304C\u3044\u3042\u3057\u304C\u3068\u304F\u3061\u3087\u3046\u3067\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_explanation.Array.data[1]'
-      value: "\u30AA\u30FC\u30B9\u30C8\u30E9\u30EA\u30A2\u306E\u3072\u304C\u3057\u306B\u3059\u3080\u30AB\u30F3\u30AC\u30EB\u30FC\u3067\u3059\u3002\u306F\u3044\u3044\u308D\u306E\u3051\u306A\u307F\u3067\u3001\u306A\u304B\u307E\u3068\u3044\u3063\u3057\u3087\u306B\u304F\u3089\u3059\u3053\u3068\u304C\u3042\u308A\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_explanation.Array.data[2]'
-      value: "\u30AB\u30F3\u30AC\u30EB\u30FC\u306E\u306A\u304B\u307E\u3067\u3001\u304B\u3089\u3060\u304C\u3061\u3044\u3055\u3044\u3069\u3046\u3076\u3064\u3067\u3059\u3002\u3082\u308A\u306E\u306A\u304B\u306B\u3059\u307F\u3001\u306A\u304C\u3044\u3042\u3057\u3067\u30B8\u30E3\u30F3\u30D7\u3057\u3066\u3046\u3054\u304D\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_explanation.Array.data[3]'
-      value: "\u30B9\u30B3\u30C3\u30C8\u30E9\u30F3\u30C9\u306E\u3057\u307E\u304C\u3075\u308B\u3055\u3068\u306E\u3001\u3061\u3044\u3055\u306A\u3046\u307E\u3067\u3059\u3002\u304B\u3089\u3060\u306F\u3061\u3044\u3055\u3044\u3067\u3059\u304C\u3001\u3061\u304B\u3089\u3082\u3061\u3067\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_explanation.Array.data[4]'
-      value: "\u304D\u3087\u3046\u305D\u3046\u3070\u3068\u3057\u3066\u3086\u3046\u3081\u3044\u306A\u3046\u307E\u3067\u3059\u3002\u307B\u305D\u304F\u3066\u306A\u304C\u3044\u3042\u3057\u3092\u3082\u3061\u3001\u306F\u3084\u304F\u306F\u3057\u308B\u3053\u3068\u304C\u3068\u304F\u3044\u3067\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_explanation.Array.data[5]'
-      value: "\u3061\u3085\u3046\u3068\u3046\u304C\u3075\u308B\u3055\u3068\u306E\u3046\u307E\u3067\u3059\u3002\u3046\u3064\u304F\u3057\u3044\u304B\u3089\u3060\u3064\u304D\u3068\u3001\u306A\u304C\u3044\u304D\u3087\u308A\u3092\u306F\u3057\u308B\u30B9\u30BF\u30DF\u30CA\u304C\u3068\u304F\u3061\u3087\u3046\u3067\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_explanation.Array.data[6]'
-      value: "\u3061\u3085\u3046\u3079\u3044\u306E\u3042\u305F\u305F\u304B\u3044\u3082\u308A\u306B\u3059\u3080\u3001\u304A\u304A\u304D\u306A\u30C8\u30AB\u30B2\u3067\u3059\u3002\u307F\u3069\u308A\u3044\u308D\u306E\u304B\u3089\u3060\u3068\u3001\u306A\u304C\u3044\u3057\u3063\u307D\u304C\u3068\u304F\u3061\u3087\u3046\u3067\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_explanation.Array.data[7]'
-      value: "\u307F\u306A\u307F\u30A2\u30E1\u30EA\u30AB\u306B\u3059\u3080\u30EA\u30AF\u30AC\u30E1\u3067\u3059\u3002\u3042\u3057\u3084\u3042\u305F\u307E\u306B\u3001\u3042\u304B\u3084\u30AA\u30EC\u30F3\u30B8\u3044\u308D\u306E\u3082\u3088\u3046\u304C\u3042\u308A\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_explanation.Array.data[8]'
-      value: "\u3061\u3085\u3046\u3079\u3044\u306E\u3042\u3064\u3044\u3082\u308A\u306B\u3059\u3080\u3068\u308A\u3067\u3059\u3002\u304B\u3089\u3060\u306B\u304F\u3089\u3079\u3066\u3068\u3066\u3082\u304A\u304A\u304D\u306A\u304F\u3061\u3070\u3057\u3092\u3082\u3063\u3066\u3044\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_1_explanation.Array.data[9]'
-      value: "\u307F\u306A\u307F\u30A2\u30E1\u30EA\u30AB\u306B\u3059\u3080\u3001\u305B\u304B\u3044\u3067\u3044\u3061\u3070\u3093\u304A\u304A\u304D\u306A\u30CD\u30BA\u30DF\u306E\u306A\u304B\u307E\u3067\u3059\u3002\u304A\u3088\u3050\u3053\u3068\u304C\u3068\u304F\u3044\u3067\u3001\u307F\u305A\u3079\u3067\u304F\u3089\u3057\u3066\u3044\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_explanation.Array.data[0]'
-      value: "\u304D\u3044\u308D\u3044\u306F\u306A\u3073\u3089\u306E\u3075\u3061\u306B\u3001\u30D4\u30F3\u30AF\u3044\u308D\u304C\u306F\u3044\u308B\u30D0\u30E9\u3067\u3059\u3002\u304A\u304A\u304D\u304F\u3066\u306F\u306A\u3084\u304B\u306A\u306F\u306A\u3092\u3055\u304B\u305B\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_explanation.Array.data[1]'
-      value: "\u3086\u304D\u306E\u3088\u3046\u306B\u3057\u308D\u3044\u306F\u306A\u3092\u3055\u304B\u305B\u308B\u30D0\u30E9\u3067\u3059\u3002\u305F\u304F\u3055\u3093\u306E\u306F\u306A\u304C\u3055\u304D\u3001\u306A\u304C\u3044\u3042\u3044\u3060\u305F\u306E\u3057\u3081\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_explanation.Array.data[2]'
-      value: "\u3042\u3056\u3084\u304B\u306A\u30D4\u30F3\u30AF\u3044\u308D\u306E\u306F\u306A\u3092\u3055\u304B\u305B\u308B\u30D0\u30E9\u3067\u3059\u3002\u305B\u304C\u305F\u304B\u304F\u305D\u3060\u3061\u3001\u3058\u3087\u3046\u3072\u3093\u306A\u3059\u304C\u305F\u304C\u3068\u304F\u3061\u3087\u3046\u3067\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_explanation.Array.data[3]'
-      value: "\u3046\u3059\u3044\u30D4\u30F3\u30AF\u3068\u30AF\u30EA\u30FC\u30E0\u3044\u308D\u304C\u304B\u3055\u306A\u3063\u305F\u3001\u307E\u308B\u3044\u306F\u306A\u3092\u3055\u304B\u305B\u307E\u3059\u3002\u3064\u308B\u3092\u306E\u3070\u3057\u3066\u305D\u3060\u3064\u30D0\u30E9\u3067\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_explanation.Array.data[4]'
-      value: "\u3080\u3089\u3055\u304D\u304C\u304B\u3063\u305F\u3046\u3059\u3044\u3042\u304A\u3044\u308D\u306E\u306F\u306A\u3092\u3055\u304B\u305B\u307E\u3059\u3002\u3042\u307E\u304F\u3066\u3088\u3044\u304B\u304A\u308A\u304C\u3059\u308B\u30D0\u30E9\u3067\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_explanation.Array.data[5]'
-      value: "\u3042\u305F\u305F\u304B\u3044\u304F\u306B\u3067\u3088\u304F\u307F\u3089\u308C\u308B\u306F\u306A\u3067\u3059\u3002\u3042\u304B\u3084\u304D\u3044\u308D\u3001\u30D4\u30F3\u30AF\u306A\u3069\u306E\u3042\u3056\u3084\u304B\u306A\u304A\u304A\u304D\u3044\u306F\u306A\u3092\u3055\u304B\u305B\u307E\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_explanation.Array.data[6]'
-      value: "\u304A\u304A\u304D\u306A\u306F\u306B\u3001\u304D\u308C\u3053\u307F\u3084\u3042\u306A\u304C\u3067\u304D\u308B\u3057\u3087\u304F\u3076\u3064\u3067\u3059\u3002\u3042\u3064\u3044\u3082\u308A\u306B\u305D\u3060\u3061\u3001\u304A\u3078\u3084\u306E\u304B\u3093\u3088\u3046\u3057\u3087\u304F\u3076\u3064\u3068\u3057\u3066\u3082\u306B\u3093\u304D\u3067\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_explanation.Array.data[7]'
-      value: "\u3068\u308A\u304C\u3068\u3093\u3067\u3044\u308B\u3088\u3046\u306A\u304B\u305F\u3061\u306E\u306F\u306A\u3092\u3055\u304B\u305B\u307E\u3059\u3002\u30AA\u30EC\u30F3\u30B8\u3068\u3042\u304A\u306E\u306F\u306A\u304C\u3068\u3066\u3082\u304D\u308C\u3044\u3067\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_explanation.Array.data[8]'
-      value: "\u3057\u308D\u3084\u30D4\u30F3\u30AF\u3001\u304D\u3044\u308D\u306E\u306F\u306A\u3092\u3055\u304B\u305B\u307E\u3059\u3002\u3042\u307E\u304F\u3066\u3084\u3055\u3057\u3044\u304B\u304A\u308A\u304C\u3042\u308A\u3001\u307F\u306A\u307F\u306E\u3057\u307E\u3092\u304A\u3082\u3044\u3046\u304B\u3079\u308B\u306F\u306A\u3067\u3059\u3002"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196773759465197245, guid: 91b6195f49f9a420f84981a506530178, type: 3}
-      propertyPath: 'Item_2_explanation.Array.data[9]'
-      value: "\u3042\u304B\u3084\u304D\u3044\u308D\u306E\u3042\u3056\u3084\u304B\u306A\u306F\u306A\u3092\u3055\u304B\u305B\u307E\u3059\u3002\u3068\u308A\u306E\u304F\u3061\u3070\u3057\u306E\u3088\u3046\u306A\u3001\u3081\u305A\u3089\u3057\u3044\u304B\u305F\u3061\u3092\u3057\u3066\u3044\u307E\u3059\u3002"
       objectReference: {fileID: 0}
     - target: {fileID: 8288421575258027207, guid: 91b6195f49f9a420f84981a506530178, type: 3}
       propertyPath: m_Name
@@ -1956,11 +1744,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
-  m_ScreenMatchMode: 0
+  m_ReferenceResolution: {x: 1080, y: 2460}
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -2153,7 +1941,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6669491186694294469, guid: e0c1f8065b1484b799b9090482c85825, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: back_scenebutton, Assembly-CSharp
+      value: back_scene_button, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6669491186694294469, guid: e0c1f8065b1484b799b9090482c85825, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -2393,7 +2181,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6669491186694294469, guid: e0c1f8065b1484b799b9090482c85825, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: back_scenebutton, Assembly-CSharp
+      value: back_scene_button, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6669491186694294469, guid: e0c1f8065b1484b799b9090482c85825, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -2558,7 +2346,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6669491186694294469, guid: e0c1f8065b1484b799b9090482c85825, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: back_scenebutton, Assembly-CSharp
+      value: back_scene_button, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6669491186694294469, guid: e0c1f8065b1484b799b9090482c85825, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -2723,7 +2511,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6669491186694294469, guid: e0c1f8065b1484b799b9090482c85825, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: back_scenebutton, Assembly-CSharp
+      value: back_scene_button, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6669491186694294469, guid: e0c1f8065b1484b799b9090482c85825, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -2987,7 +2775,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 16cefd24dbe304215b044c656d0caf6b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::back_scenebutton
+  m_EditorClassIdentifier: Assembly-CSharp::back_scene_button
 --- !u!1 &2101395315
 GameObject:
   m_ObjectHideFlags: 0

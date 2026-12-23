@@ -1,4 +1,4 @@
-
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,60 +6,39 @@ using UnityEngine.UI;
 public class ItemVisibilityController : MonoBehaviour
 {
     [SerializeField] private GameObject lock_image;
-
     private int itemType;
     private int itemIndex;
-
-    // 詳細画面の管理スクリプト
+    private ItemDataManager data;
     private ItemDetailController detailController;
+    private TMP_Text label;
 
-    public void Initialize(int type, int index)
+    public void Initialize(int type, int index, ItemDetailController detail)
     {
         itemType = type;
         itemIndex = index;
-
-        UpdateVisibility();
+        detailController = detail;
+        data = ItemDataManager.instance;
+        label = GetComponentInChildren<TMP_Text>();
+        data.Discovered += Refresh;
+        Refresh(type, index);
     }
 
-    private void Start()
+    private void OnDestroy()
     {
-        // 非アクティブなオブジェクトも検索対象に含める
-        detailController = FindFirstObjectByType<ItemDetailController>(FindObjectsInactive.Include);
-
-        GetComponent<Button>().onClick.AddListener(OnButtonClick);
+        if (data != null) data.Discovered -= Refresh;
     }
 
+    // 1.prefab の Button.onClick に登録済み
     public void OnButtonClick()
     {
-        if (detailController != null)
-        {
-            detailController.ShowItem(itemType, itemIndex);
-        }
-        else
-        {
-            Debug.LogError("ItemDetailControllerが見つかりません！");
-        }
+        detailController.ShowItem(itemType, itemIndex);
     }
 
-    private void UpdateVisibility()
+    private void Refresh(int type, int index)
     {
-        bool discovered = false;
-
-        switch (itemType)
-        {
-            case 0:
-                discovered = ItemDataManager.instance.Item_0_number[itemIndex];
-                break;
-
-            case 1:
-                discovered = ItemDataManager.instance.Item_1_number[itemIndex];
-                break;
-
-            case 2:
-                discovered = ItemDataManager.instance.Item_2_number[itemIndex];
-                break;
-        }
-
-        lock_image.SetActive(!discovered);
+        if (type != itemType || index != itemIndex) return;
+        bool found = data.IsDiscovered(type, index);
+        lock_image.SetActive(!found);
+        label.text = found ? data.Names(type)[index] : "？？？";
     }
 }

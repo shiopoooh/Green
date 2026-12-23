@@ -1,47 +1,56 @@
+using System.Linq;
 using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.UI;
+using UnityEngine.Scripting;
 
-/// <summary>
-/// Unity と WebGL テンプレート内の WebAR 実装を接続します。
-/// JavaScript の SendMessage が参照するため、このコンポーネントを持つ
-/// GameObject の名前は "WebARBridge" のままにしてください。
-/// </summary>
 public sealed class WebARBridge : MonoBehaviour
 {
     [System.Serializable]
-    public sealed class MarkerDetectedEvent : UnityEvent<string>
+    public sealed class MarkerDetectedEvent : UnityEvent<string> { }
+
+    [System.Serializable]
+    private class ScanRequest
     {
+        public string receiver;
+        public string[] names;
     }
 
-    [SerializeField]
-    private MarkerDetectedEvent onMarkerDetected = new MarkerDetectedEvent();
-
+    [SerializeField] private MarkerDetectedEvent onMarkerDetected = new();
     public MarkerDetectedEvent OnMarkerDetectedEvent => onMarkerDetected;
 
-
-
-
 #if UNITY_WEBGL && !UNITY_EDITOR
-    [DllImport("__Internal")]
-    private static extern void StartWebAR_Internal();
+    [DllImport("__Internal")] private static extern void StartWebAR_Internal(string request);
+    [DllImport("__Internal")] private static extern void WebARResult_Internal(string message);
 #endif
 
-    /// <summary>ブラウザ側の WebAR を起動します。</summary>
     public void StartWebAR()
     {
 #if UNITY_WEBGL && !UNITY_EDITOR
-        StartWebAR_Internal();
+        var data = ItemDataManager.instance;
+        StartWebAR_Internal(JsonUtility.ToJson(new ScanRequest
+        {
+            receiver = gameObject.name,
+            names = data == null ? new string[0] : data.Markers().Select(m => m.markerName).ToArray()
+        }));
 #else
-        Debug.Log("WebARはWebGLビルドで実行してください。");
+        Debug.Log("カメラはWebビルドで使用できます。再生中は ItemDataManeger の「テスト」で認識を試せます。");
 #endif
     }
 
-    /// <summary>JavaScript の SendMessage から呼び出されます。</summary>
+    [Preserve]
     public void OnMarkerDetected(string markerName)
     {
-        Debug.Log("認識したマーカー: " + markerName);
+        var data = ItemDataManager.instance;
+        if (data != null)
+        {
+            var message = data.Discover(markerName);
+#if UNITY_WEBGL && !UNITY_EDITOR
+            WebARResult_Internal(message);
+#else
+            Debug.Log(message);
+#endif
+        }
         onMarkerDetected.Invoke(markerName);
     }
 }

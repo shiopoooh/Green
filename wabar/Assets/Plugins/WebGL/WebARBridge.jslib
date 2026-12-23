@@ -1,10 +1,12 @@
 mergeInto(LibraryManager.library, {
-    StartWebAR_Internal: function () {
+    StartWebAR_Internal: function (request) {
         if (typeof window.webARStart === "function") {
-            window.webARStart();
-            return;
+            window.webARStart(JSON.parse(UTF8ToString(request)));
+        } else {
+            console.error("WebAR のテンプレートを確認してください。");
         }
-
-        console.error("webARStart() が見つかりません。");
+    },
+    WebARResult_Internal: function (message) {
+        if (window.webARResult) window.webARResult(UTF8ToString(message));
     }
 });
