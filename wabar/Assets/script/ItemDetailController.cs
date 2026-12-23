@@ -1,41 +1,54 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class ItemDetailController : MonoBehaviour
 {
+    private const string DetailScene = "home_dic 1";
     [SerializeField] private GameObject explanation_panel;
     [SerializeField] private Image item_image;
     [SerializeField] private TextMeshProUGUI item_name;
     [SerializeField] private TextMeshProUGUI item_explanation;
     [SerializeField] private Sprite unknown_image;
 
-    private int currentType;
-    private int currentIndex;
     private ItemDataManager data;
+
+    public static void OpenFromMarker(int type, int index)
+    {
+        var manager = ItemDataManager.instance;
+        if (SceneManager.GetActiveScene().name == DetailScene)
+        {
+            // 同じ種類または「そうごう」を表示中ならスクロール位置を保つ。
+            if (manager.Item_number[type] || manager.Item_number[3])
+            {
+                FindFirstObjectByType<ItemDetailController>().ShowItem(type, index);
+                return;
+            }
+        }
+        else
+        {
+            Scene_Controller.CurrentSceneName();
+        }
+
+        manager.SelectCategory(type);
+        manager.PendingDetail = (type, index);
+        SceneManager.LoadScene(DetailScene);
+    }
 
     private void Start()
     {
         data = ItemDataManager.instance;
-        data.Discovered += Refresh;
-        ClosePanel();
-    }
-
-    private void OnDestroy()
-    {
-        if (data != null) data.Discovered -= Refresh;
-    }
-
-    private void Refresh(int type, int index)
-    {
-        if (explanation_panel.activeSelf && currentType == type && currentIndex == index)
-            ShowItem(type, index);
+        if (data.PendingDetail is { } item)
+        {
+            data.PendingDetail = null;
+            ShowItem(item.type, item.index);
+        }
+        else ClosePanel();
     }
 
     public void ShowItem(int type, int index)
     {
-        currentType = type;
-        currentIndex = index;
         explanation_panel.SetActive(true);
         bool found = data.IsDiscovered(type, index);
         var sprite = found ? Resources.Load<Sprite>($"images/Item/{type}_{index}img") : null;

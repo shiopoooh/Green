@@ -27,21 +27,7 @@ public class ItemDetailController1 : MonoBehaviour
 
     private void SetItemNumber(int index)
     {
-        for (int i = 0; i < ItemDataManager.instance.Item_number.Length; i++)
-        {
-            ItemDataManager.instance.Item_number[i] = false;
-        }
-
-        ItemDataManager.instance.Item_number[index] = true;
-
-        Debug.Log("選択番号：" + index);
-
-        for (int i = 0; i < ItemDataManager.instance.Item_number.Length; i++)
-        {
-            Debug.Log("Item_number[" + i + "] = " +
-                ItemDataManager.instance.Item_number[i]);
-        }
-
+        ItemDataManager.instance.SelectCategory(index);
         SceneManager.LoadScene(sceneName);
     }
 }

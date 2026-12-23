@@ -47,82 +47,82 @@ MonoBehaviour:
   targetFiles:
   - fileName: targets1.mind
     markers:
-    - markerName: "\u6bbf\u5802\u5165\u308a\u306e\u30d0\u30e9"
-      itemId: "2_0"
-    - markerName: "\u30d9\u30eb\u30b5\u30a4\u30e6\u306e\u3070\u3089\u30fb\u6848\u5185"
-      itemId: "2_2"
-    - markerName: "\u5316\u77f3\u306e\u8c37"
-      itemId: "0_0"
-    - markerName: "\u5316\u77f3\u306e\u8c37\u30fb\u4e09\u8449\u866b"
-      itemId: "0_1"
-    - markerName: "\u5316\u77f3\u306e\u8c37\u30fb\u6d77\u306e\u5316\u77f3"
-      itemId: "0_7"
-    - markerName: "\u30d0\u30e2\u30b9\u5de8\u5927\u7acb\u4f53\u8ff7\u8def"
-      itemId: "0_5"
-    - markerName: "\u30d0\u30e9\u5712\u5165\u53e3"
-      itemId: "2_1"
-    - markerName: "\u30ae\u30cd\u30b9\u8a8d\u5b9a\u8a3c"
-      itemId: "2_3"
-    - markerName: "\u30c8\u30ab\u30e9\u30e4\u30ae"
-      itemId: "1_5"
-    - markerName: "\u80cc\u3073\u308c\u306e\u3042\u308b\u5316\u77f3"
-      itemId: "0_8"
-    - markerName: "DINO PARK \u6848\u5185"
-      itemId: "0_2"
-    - markerName: "\u30d0\u30e9\u5712\u8a18\u5ff5\u64ae\u5f71"
-      itemId: "2_4"
-    - markerName: "\u30c8\u30f3\u30dc\u306e\u5316\u77f3"
-      itemId: "0_9"
-    - markerName: "\u30d9\u30eb\u30b5\u30a4\u30e6\u306e\u3070\u3089\u30fb\u82b1\u58c7"
-      itemId: "2_2"
-    - markerName: "\u798f\u5ca1\u5e02\u5bc4\u8d08\u30d0\u30e9"
-      itemId: "2_3"
-    - markerName: "\u4e16\u754c\u306e\u6bbf\u5802\u30d0\u30e9"
-      itemId: "2_4"
-    - markerName: "\u30b9\u30c6\u30b4\u30b5\u30a6\u30eb\u30b9"
-      itemId: "0_4"
-    - markerName: "\u30d1\u30e9\u30b5\u30a6\u30ed\u30ed\u30d5\u30b9"
-      itemId: "0_6"
-    - markerName: "\u30d7\u30c6\u30e9\u30ce\u30c9\u30f3"
-      itemId: "0_5"
-    - markerName: "\u30c8\u30ea\u30b1\u30e9\u30c8\u30d7\u30b9"
-      itemId: "0_2"
-    - markerName: "\u5de8\u5927\u306a\u9854\u306e\u30aa\u30d6\u30b8\u30a7"
-      itemId: "1_8"
-    - markerName: "\u71b1\u5e2f\u751f\u614b\u5712\u30de\u30c3\u30d7"
-      itemId: "2_7"
-    - markerName: "\u71b1\u5e2f\u751f\u614b\u5712\u5165\u53e3"
-      itemId: "2_6"
-    - markerName: "\u9806\u8def"
-      itemId: "2_8"
-    - markerName: "\u30c6\u30a3\u30e9\u30d4\u30a2"
-      itemId: "1_7"
-    - markerName: "\u30b3\u30ed\u30bd\u30de"
-      itemId: "0_3"
-    - markerName: "\u30dd\u30ea\u30d7\u30c6\u30eb\u30b9"
-      itemId: "1_6"
-    - markerName: "\u71b1\u5e2f\u9b5a\u306e\u6848\u5185"
-      itemId: "1_9"
-    - markerName: "\u751f\u304d\u7269\u30af\u30a4\u30ba\u30fb\u5199\u771f"
-      itemId: "1_3"
-    - markerName: "\u751f\u304d\u7269\u30af\u30a4\u30ba\u30fb\u8a2d\u554f"
-      itemId: "1_4"
+    - markerName: 0
+      itemId: 2_0
+    - markerName: 1
+      itemId: 2_2
+    - markerName: 2
+      itemId: 0_0
+    - markerName: 3
+      itemId: 0_1
+    - markerName: 4
+      itemId: 0_7
+    - markerName: 5
+      itemId: 0_5
+    - markerName: 6
+      itemId: 2_1
+    - markerName: 7
+      itemId: 2_3
+    - markerName: 8
+      itemId: 1_5
+    - markerName: 9
+      itemId: 0_8
+    - markerName: 10
+      itemId: 0_2
+    - markerName: 11
+      itemId: 2_4
+    - markerName: 12
+      itemId: 0_9
+    - markerName: 13
+      itemId: 2_2
+    - markerName: 14
+      itemId: 2_3
+    - markerName: 15
+      itemId: 2_4
+    - markerName: 16
+      itemId: 0_4
+    - markerName: 17
+      itemId: 0_6
+    - markerName: 18
+      itemId: 0_5
+    - markerName: 19
+      itemId: 0_2
+    - markerName: 20
+      itemId: 1_8
+    - markerName: 21
+      itemId: 2_7
+    - markerName: 22
+      itemId: 2_6
+    - markerName: 23
+      itemId: 2_8
+    - markerName: 24
+      itemId: 1_7
+    - markerName: 25
+      itemId: 0_3
+    - markerName: 26
+      itemId: 1_6
+    - markerName: 27
+      itemId: 1_9
+    - markerName: 28
+      itemId: 1_3
+    - markerName: 29
+      itemId: 1_4
   - fileName: targets2.mind
     markers:
-    - markerName: "\u30ab\u30f3\u30ac\u30eb\u30fc\u5e83\u5834"
-      itemId: "1_0"
-    - markerName: "\u30ab\u30f3\u30ac\u30eb\u30fc\u6a19\u8b58"
-      itemId: "1_1"
-    - markerName: "\u30a2\u30dc\u30ea\u30b8\u30ca\u30eb\u30a2\u30fc\u30c8"
-      itemId: "1_2"
-    - markerName: "\u30b1\u30ca\u30ac\u30ef\u30e9\u30eb\u30fc"
-      itemId: "1_1"
-    - markerName: "GREEN PARK \u82b1\u306e\u30e2\u30cb\u30e5\u30e1\u30f3\u30c8"
-      itemId: "2_5"
-    - markerName: "DINO PARK \u307e\u305f\u304d\u3066\u306d"
-      itemId: "2_9"
-    - markerName: "DINO PARK \u6050\u7adc\u30d7\u30ec\u30fc\u30c8"
-      itemId: "0_2"
+    - markerName: 30
+      itemId: 1_0
+    - markerName: 31
+      itemId: 1_1
+    - markerName: 32
+      itemId: 1_2
+    - markerName: 33
+      itemId: 1_1
+    - markerName: 34
+      itemId: 2_5
+    - markerName: 35
+      itemId: 2_9
+    - markerName: 36
+      itemId: 0_2
   Item_number: 00000001
   Item_0_number: 00000000000000000000
   Item_1_number: 00000000000000000000

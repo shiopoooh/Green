@@ -44,7 +44,8 @@ public sealed class WebARBridge : MonoBehaviour
         var data = ItemDataManager.instance;
         if (data != null)
         {
-            var message = data.Discover(markerName);
+            if (data.TryDiscover(markerName, out var item, out var message))
+                ItemDetailController.OpenFromMarker(item.type, item.index);
 #if UNITY_WEBGL && !UNITY_EDITOR
             WebARResult_Internal(message);
 #else

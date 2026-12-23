@@ -21,6 +21,8 @@ public class ItemDataManager : MonoBehaviour
     public TargetFile[] targetFiles = Array.Empty<TargetFile>();
     public static ItemDataManager instance;
     public event Action<int, int> Discovered;
+    // 一覧シーンを読み込むときだけ引き継ぎ、詳細を開いたら消す。
+    public (int type, int index)? PendingDetail { get; set; }
 
     // 0: 化石、1: 動物、2: 植物、3: 総合
     public bool[] Item_number;
@@ -39,19 +41,27 @@ public class ItemDataManager : MonoBehaviour
 
     public string[] Names(int type) => type switch
     {
-        0 => Item_0_name, 1 => Item_1_name, 2 => Item_2_name, _ => Array.Empty<string>()
+        0 => Item_0_name,
+        1 => Item_1_name,
+        2 => Item_2_name,
+        _ => Array.Empty<string>()
     };
 
     private bool[] Flags(int type) => type switch
     {
-        0 => Item_0_number, 1 => Item_1_number, 2 => Item_2_number, _ => Array.Empty<bool>()
+        0 => Item_0_number,
+        1 => Item_1_number,
+        2 => Item_2_number,
+        _ => Array.Empty<bool>()
     };
 
     public string Explanation(int type, int index)
     {
         string[] texts = type switch
         {
-            0 => Item_0_explanation, 1 => Item_1_explanation, _ => Item_2_explanation
+            0 => Item_0_explanation,
+            1 => Item_1_explanation,
+            _ => Item_2_explanation
         };
         return index < texts.Length ? texts[index] : "";
     }
@@ -97,19 +107,34 @@ public class ItemDataManager : MonoBehaviour
         }
     }
 
-    public string Discover(string markerName)
+    public void SelectCategory(int type)
     {
-        if (string.IsNullOrEmpty(markerName) || !byMarker.TryGetValue(markerName, out var item))
-            return "このマーカーには図鑑項目が設定されていません。";
+        Array.Clear(Item_number, 0, Item_number.Length);
+        Item_number[type] = true;
+        PendingDetail = null;
+    }
+
+    public bool TryDiscover(string markerName, out (int type, int index) item, out string message)
+    {
+        if (!byMarker.TryGetValue(markerName ?? "", out item))
+        {
+            message = "このマーカーには図鑑項目が設定されていません。";
+            return false;
+        }
 
         var (type, index) = item;
         string itemName = Names(type)[index];
-        if (IsDiscovered(type, index)) return $"{itemName} は発見済みです";
+        if (IsDiscovered(type, index))
+        {
+            message = $"{itemName} は発見済みです";
+            return true;
+        }
 
         Flags(type)[index] = true;
         PlayerPrefs.SetInt($"{SavePrefix}{type}_{index}", 1);
         PlayerPrefs.Save();
         Discovered?.Invoke(type, index);
-        return $"{itemName} を図鑑に登録しました！";
+        message = $"{itemName} を図鑑に登録しました！";
+        return true;
     }
 }
