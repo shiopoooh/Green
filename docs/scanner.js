@@ -20,27 +20,17 @@
         clearInterval(progressTimer);
         progress.hidden = true;
         video.removeEventListener("resize", syncVideoSize);
-        video.srcObject?.getTracks().forEach(track => track.stop());
+        // 図鑑表示中は映像を無効にし、次のスキャンで親ページが再開する。
+        video.srcObject?.getVideoTracks().forEach(track => { track.enabled = false; });
+        video.pause();
         video.srcObject = null;
         controller?.dispose();
     };
     window.addEventListener("pagehide", window.stopScan);
 
-    window.startScan = async (count, status, found, pendingTargets) => {
-        if (!navigator.mediaDevices?.getUserMedia) {
-            status("カメラを利用するには HTTPS または localhost で開いてください。");
-            return;
-        }
+    window.startScan = async (stream, count, status, found, pendingTargets, releaseCamera) => {
         let failure = "カメラを起動できません。ブラウザーのカメラ許可を確認してください。";
         try {
-            // MindAR 単体デモと同じ条件でカメラを開く。
-            const stream = await navigator.mediaDevices.getUserMedia({
-                audio: false, video: { facingMode: "environment" }
-            });
-            if (stopped) {
-                stream.getTracks().forEach(track => track.stop());
-                return;
-            }
             video.srcObject = stream;
             await video.play();
             if (stopped) return;
@@ -85,6 +75,7 @@
                 const now = performance.now();
                 if (now - lastFrame > 12000 || video.srcObject?.active === false) {
                     window.stopScan();
+                    releaseCamera();
                     status("映像の照合が停止しました。ほかのカメラ画面を閉じて、もう一度お試しください。");
                     return;
                 }
@@ -96,6 +87,7 @@
         } catch (error) {
             if (stopped) return;
             window.stopScan();
+            releaseCamera();
             console.error(error);
             status(failure);
         }

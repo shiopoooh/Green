@@ -27,6 +27,29 @@
     const message = document.getElementById("message");
     let game, frame, closeTimer;
     let targets;
+    let camera;
+
+    // カメラの所有者は毎回作り直す iframe ではなく、Unity を表示するページ。
+    async function openCamera(current) {
+      if (!camera?.active) {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: false, video: { facingMode: "environment" }
+        });
+        // 許可を待つ間に閉じられた場合は、映像を渡さずに終了する。
+        if (current !== frame || document.hidden) {
+          stream.getTracks().forEach(track => track.stop());
+          return null;
+        }
+        camera = stream;
+      }
+      camera.getVideoTracks().forEach(track => { track.enabled = true; });
+      return camera;
+    }
+
+    function releaseCamera() {
+      camera?.getTracks().forEach(track => track.stop());
+      camera = null;
+    }
 
     async function loadTargets() {
       const url = "StreamingAssets/GreenTargets.mind";
@@ -77,33 +100,50 @@
     }
 
     document.getElementById("close").onclick = closeScan;
-    window.addEventListener("pagehide", closeScan);
-    document.addEventListener("visibilitychange", () => { if (document.hidden) closeScan(); });
+    function leavePage() {
+      releaseCamera();
+      closeScan();
+    }
+    window.addEventListener("pagehide", leavePage);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) leavePage(); });
 
     window.webARStart = ({ receiver, names }) => {
-      if (frame || !game) return;
+      if (frame || !game || document.hidden) return;
       panel.hidden = false;
       show("カメラを準備しています…");
       const pendingTargets = prepareTargets();
       // スキャンごとに MindAR の WebGL とワーカーを Unity から分離する。
       const current = frame = document.createElement("iframe");
-      current.allow = "camera";
       current.title = "マーカーの読み取り";
-      current.onload = () => {
+      current.onload = async () => {
         if (current !== frame) return;
         if (!current.contentWindow.startScan) {
           show("読み取り画面を開けませんでした。");
           return;
         }
-        current.contentWindow.startScan(names.length,
+        if (!navigator.mediaDevices?.getUserMedia) {
+          show("カメラを利用するには HTTPS または localhost で開いてください。");
+          return;
+        }
+        let stream;
+        try {
+          stream = await openCamera(current);
+        } catch (error) {
+          if (current === frame) show(error.name === "NotAllowedError"
+            ? "このサイトのカメラを許可してから、もう一度お試しください。"
+            : "カメラを起動できません。ほかのカメラ画面を閉じてください。");
+          return;
+        }
+        if (!stream || current !== frame) return;
+        current.contentWindow.startScan(stream, names.length,
           text => { if (current === frame) show(text); },
           index => {
             if (current !== frame) return;
             show("図鑑を更新しています…");
             game.SendMessage(receiver, "OnMarkerDetected", names[index]);
-          }, pendingTargets);
+          }, pendingTargets, () => { if (current === frame) releaseCamera(); });
       };
-      current.src = "scanner.html?v=4";
+      current.src = "scanner.html?v=5";
       panel.prepend(current);
     };
 
